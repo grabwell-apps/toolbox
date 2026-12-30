@@ -169,7 +169,7 @@ struct DiskSettingsPage: View {
                                           set: { v in tool.update { $0.duplicates.watcherFolders = v.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty } } }))
                 .greyed(!tool.settings.duplicates.watcherOn)
             if !tool.watcher.status.isEmpty { note(tool.watcher.status) }
-            note(L("Only exact copies are reported (similar files and folders are skipped to save energy). It runs while Grabwell Toolbox is open; turn on Open at Login in General to have it from the start."))
+            note(L("Only exact copies are reported (similar files and folders are skipped to save energy). It runs while {app} is open; turn on Open at Login in General to have it from the start."))
         }
     }
 

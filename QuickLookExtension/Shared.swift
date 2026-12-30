@@ -5,12 +5,16 @@ import Foundation
 // change anything outside their own folder in the app's data folder.
 
 /// Interface text (the app's own helper of the same name lives in ToolboxCore).
-func L(_ s: String) -> String { NSLocalizedString(s, bundle: .main, comment: "") }
+/// "{app}" stands for the app's name, as in ToolboxCore.
+func L(_ s: String) -> String {
+    let t = NSLocalizedString(s, bundle: .main, comment: "")
+    return t.contains("{app}") ? t.replacingOccurrences(of: "{app}", with: ExtensionHome.appName) : t
+}
 
 enum ExtensionHome {
     static let info = Bundle.main.infoDictionary ?? [:]
     static var appID: String { info["ToolboxAppBundleID"] as? String ?? "app.grabwell.toolbox" }
-    static var appName: String { info["ToolboxAppName"] as? String ?? "Grabwell Toolbox" }
+    static var appName: String { info["ToolboxAppName"] as? String ?? "PowerToys for Mac" }
 
     /// `Previews` in the app's data folder, in the user's real home (the sandbox's home is the extension's container).
     static var folder: URL {

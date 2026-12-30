@@ -166,8 +166,8 @@ final class PresenterTool: ObservableObject, ToolModule {
         } else {
             // KeyCastr stays silent here; we say what's missing, on screen and on the page, and keep checking.
             waitingForPermission = true
-            status = L("The keystroke display needs Input Monitoring. Allow Grabwell Toolbox under Privacy & Security › Input Monitoring; it starts by itself as soon as you do.")
-            caster.note(L("Keystrokes need Input Monitoring: see Presenter Tools in Grabwell Toolbox Settings"), at: now)
+            status = L("The keystroke display needs Input Monitoring. Allow {app} under Privacy & Security › Input Monitoring; it starts by itself as soon as you do.")
+            caster.note(L("Keystrokes need Input Monitoring: see Presenter Tools in {app} Settings"), at: now)
             WatchStatus.shared.set("presenter", EventWatchState(tool: descriptor.name, phase: .refused, permission: .inputMonitoring))
             startRecheck()
         }

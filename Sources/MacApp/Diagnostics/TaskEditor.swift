@@ -71,7 +71,7 @@ final class TaskSession: ObservableObject {
         if let p = problems.first { message = p.message; return false }
         if task.what == .command && LaunchTask.looksTooComplex(task.target) {
             let a = System.ask("diag.task-complex", title: L("Make this a shell script?"),
-                               text: L("launchd runs one program with its arguments; pipes, redirection, variables and several commands need a shell. Grabwell Toolbox can save the command as a small script and run that."),
+                               text: L("launchd runs one program with its arguments; pipes, redirection, variables and several commands need a shell. {app} can save the command as a small script and run that."),
                                buttons: [L("Make a Script"), L("Save As Is"), L("Cancel")], style: .informational)
             if a == 2 { return false }
             if a == 0 { script = "#!/bin/sh\n" + task.target + "\n"; task.what = .script }

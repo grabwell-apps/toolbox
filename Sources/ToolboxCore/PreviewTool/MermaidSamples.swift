@@ -72,7 +72,7 @@ extension PreviewSamples {
           Person(user, "Mac user", "Presses Space in Finder")
           System(ql, "Quick Look", "Shows previews")
           Enterprise_Boundary(b0, "This Mac") {
-            System(toolbox, "Grabwell Toolbox", "Draws Markdown, code and diagrams")
+            System(toolbox, "PowerToys for Mac", "Draws Markdown, code and diagrams")
             SystemDb_Ext(files, "Files", "Documents on disk")
           }
           Rel(user, ql, "Presses Space")

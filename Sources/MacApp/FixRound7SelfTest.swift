@@ -18,7 +18,7 @@ extension SelfTest {
     static func generalCheckAgainChecks(_ model: AppModel, _ c: AppController, _ tools: Tools.Registered) {
         let files = tools.filetools, previews = tools.previews
         let reads = System.realPluginkitReads
-        let installed = "/Users/Shared/GrabwellToolboxTest/Grabwell Toolbox.app"
+        let installed = "/Users/Shared/GrabwellToolboxTest/PowerToys for Mac.app"
         let id = AppInfo.bundleID
         func listing(markdown: String) -> String {
             var lines = PreviewFamily.allCases.map { f in
@@ -44,7 +44,7 @@ extension SelfTest {
         check(System.realPluginkitReads == reads, "BUG 39: the self-test never reads the real plug-in registry")
         System.stubPluginkitOutput = nil
         System.stubFinderDefaultOn = false
-        System.stubRunningAppPath = "/Applications/Grabwell Toolbox.app"
+        System.stubRunningAppPath = "/Applications/PowerToys for Mac.app"
         files.refreshExtensionStatus(); previews.refreshStatus()
     }
 

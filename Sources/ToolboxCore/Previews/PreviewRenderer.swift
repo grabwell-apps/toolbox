@@ -8,7 +8,7 @@ public struct PreviewRequest {
     public var settings: PreviewSettings
     public var settingsDamaged = false
     public var bundleID = "app.grabwell.toolbox"
-    public var appName = "Grabwell Toolbox"
+    public var appName = Bundle.main.infoDictionary?["ToolboxAppName"] as? String ?? Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "PowerToys for Mac"
     /// Treat the file as this format or language id (command line `--as`).
     public var forceFormat: String?
     /// Reads files next to the document (pictures in Markdown). Tests pass their own.
@@ -43,7 +43,7 @@ public enum PreviewRenderer {
 
         var builder = PageBuilder(settings: s, title: name)
         builder.appName = r.appName
-        if r.settingsDamaged { builder.notes.append(L("The preview settings couldn't be read, so the defaults are used. Open Grabwell Toolbox › Previews to fix them.")) }
+        if r.settingsDamaged { builder.notes.append(L("The preview settings couldn't be read, so the defaults are used. Open {app} › Previews to fix them.")) }
 
         // A TextBundle is a folder: show its text.
         var fileURL = r.url

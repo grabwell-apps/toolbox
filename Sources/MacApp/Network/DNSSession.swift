@@ -81,7 +81,7 @@ final class DNSSession: ObservableObject {
         let cmd = DNSCommands.set(choice, services: targets, router: fallback, flush: settings.flushOnChange)
         var backups = tool.state.dnsBackups
         for t in targets where backups[t] == nil { backups[t] = current[t] ?? System.dnsServers(t) }
-        switch System.runAsAdmin(cmd, reason: Lf(L("Grabwell Toolbox wants to set the DNS servers to %@."), title)) {
+        switch System.runAsAdmin(cmd, reason: Lf(L("{app} wants to set the DNS servers to %@."), title)) {
         case .success:
             tool.state.dnsBackups = backups
             tool.saveState()
@@ -122,7 +122,7 @@ final class DNSSession: ObservableObject {
         guard !parts.isEmpty else { tool.state.dnsBackups = [:]; tool.saveState(); fail(L("The services that were changed no longer exist.")); return }
         var cmd = parts.joined(separator: " && ")
         if settings.flushOnChange { cmd += " && { " + DNSCommands.flush + "; }" }
-        switch System.runAsAdmin(cmd, reason: L("Grabwell Toolbox wants to put back the earlier DNS servers.")) {
+        switch System.runAsAdmin(cmd, reason: L("{app} wants to put back the earlier DNS servers.")) {
         case .success:
             tool.state.dnsBackups = [:]; tool.saveState()
             refresh()
@@ -132,7 +132,7 @@ final class DNSSession: ObservableObject {
     }
 
     func flush() {
-        switch System.runAsAdmin(DNSCommands.flush, reason: L("Grabwell Toolbox wants to clear the DNS cache.")) {
+        switch System.runAsAdmin(DNSCommands.flush, reason: L("{app} wants to clear the DNS cache.")) {
         case .success: status = L("DNS cache cleared."); statusIsError = false
         case .failure(let e): fail(Lf(L("The cache wasn't cleared: %@"), e.message))
         }

@@ -351,7 +351,7 @@ final class ZonesTool: ObservableObject, ToolModule {
         if tap == nil && !System.selfTest {
             tapRefused = true
             WatchStatus.shared.set(id, EventWatchState(tool: descriptor.name, phase: .refused, permission: .accessibility))
-            report(Lf(L("macOS didn't let Window Zones watch the mouse: %@ is missing. Allow Grabwell Toolbox there; zones start by themselves once it is allowed."),
+            report(Lf(L("macOS didn't let Window Zones watch the mouse: %@ is missing. Allow {app} there; zones start by themselves once it is allowed."),
                           Permission.accessibility.title))
             waitForPermission()
             return

@@ -71,7 +71,7 @@ final class FixRound6Tests: XCTestCase {
 
     // MARK: Extension state from the plug-in registry
 
-    let installed = "/Users/Shared/GrabwellToolboxTest/Grabwell Toolbox.app"
+    let installed = "/Users/Shared/GrabwellToolboxTest/PowerToys for Mac.app"
 
     func line(_ tag: String, _ id: String, _ app: String, appex: String = "X.appex") -> String {
         "\(tag)    \(id)(0.1.0)\t064923C3-82FA-54BE-A0BF-95FB844311CB\t2026-12-28 07:38:00 +0000\t\(app)/Contents/PlugIns/\(appex)"
@@ -82,7 +82,7 @@ final class FixRound6Tests: XCTestCase {
             line("+", "app.grabwell.toolbox.finder", installed, appex: "GrabwellToolboxFinder.appex"),
             line("-", "app.grabwell.toolbox.preview.code", installed),
             line(" ", "app.grabwell.toolbox.thumbnails", installed),
-            line("=", "app.grabwell.toolbox.preview.markdown", "/Applications/Grabwell Toolbox.app"),
+            line("=", "app.grabwell.toolbox.preview.markdown", "/Applications/PowerToys for Mac.app"),
             line("?", "app.grabwell.toolbox.preview.models", installed),
             "     com.apple.share.Mail.compose(871)",
             "",
@@ -101,7 +101,7 @@ final class FixRound6Tests: XCTestCase {
 
     func testStateForRunningCopy() {
         let id = "app.grabwell.toolbox.preview.code"
-        func state(_ lines: [String], running: String = "/Users/Shared/GrabwellToolboxTest/Grabwell Toolbox.app", defaultOn: Bool = true) -> ExtensionRegistry.State {
+        func state(_ lines: [String], running: String = "/Users/Shared/GrabwellToolboxTest/PowerToys for Mac.app", defaultOn: Bool = true) -> ExtensionRegistry.State {
             ExtensionRegistry.state(id: id, rows: ExtensionRegistry.parse(lines.joined(separator: "\n")), runningApp: running, defaultOn: defaultOn)
         }
         // No choice made: the extension point's default (run 4's Quick Look rows were read as off before).
@@ -113,17 +113,17 @@ final class FixRound6Tests: XCTestCase {
         XCTAssertEqual(state([]), .notRegistered)
         XCTAssertEqual(state([line("+", "app.grabwell.toolbox.finder", installed)]), .notRegistered)
         // Only another copy registered (a development build running, its own extensions unregistered).
-        let dev = "/Users/someone/Projects/GrabwellToolbox/build/app.noindex/Grabwell Toolbox.app"
+        let dev = "/Users/someone/Projects/GrabwellToolbox/build/app.noindex/PowerToys for Mac.app"
         XCTAssertEqual(state([line(" ", id, installed)], running: dev), .otherCopy(installed))
         // Our copy superseded by another: macOS uses the other one.
-        XCTAssertEqual(state([line("=", id, installed), line(" ", id, "/Applications/Grabwell Toolbox.app")]), .otherCopy("/Applications/Grabwell Toolbox.app"))
+        XCTAssertEqual(state([line("=", id, installed), line(" ", id, "/Applications/PowerToys for Mac.app")]), .otherCopy("/Applications/PowerToys for Mac.app"))
         // Two copies registered, ours listed second: ours decides.
-        XCTAssertEqual(state([line("=", id, "/Applications/Grabwell Toolbox.app"), line("-", id, installed)]), .off)
+        XCTAssertEqual(state([line("=", id, "/Applications/PowerToys for Mac.app"), line("-", id, installed)]), .off)
         // The same copy under another name: data volume prefix, trailing slash, case.
         XCTAssertEqual(state([line(" ", id, "/System/Volumes/Data" + installed)]), .on)
         XCTAssertEqual(state([line(" ", id, installed.lowercased())], running: installed + "/"), .on)
         // A translocated copy matches its registered place by the bundle's name.
-        let moved = "/private/var/folders/xy/T/AppTranslocation/1234/d/Grabwell Toolbox.app"
+        let moved = "/private/var/folders/xy/T/AppTranslocation/1234/d/PowerToys for Mac.app"
         XCTAssertEqual(state([line(" ", id, installed)], running: moved), .on)
     }
 

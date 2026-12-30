@@ -106,7 +106,7 @@ public struct PageBuilder {
     public var notes: [String] = []
     public var footer: [String] = []
     public var debug: [(String, String)] = []
-    public var appName = "Grabwell Toolbox"
+    public var appName = Bundle.main.infoDictionary?["ToolboxAppName"] as? String ?? Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String ?? "PowerToys for Mac"
     public var extraCSS = ""
 
     public init(settings: PreviewSettings, title: String) { self.settings = settings; self.title = title }

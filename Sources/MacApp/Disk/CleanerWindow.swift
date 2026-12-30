@@ -102,7 +102,7 @@ final class CleanerSession: ObservableObject {
         if !admin.isEmpty {
             let trash = NSHomeDirectory() + "/.Trash/"
             let moves = admin.map { ($0.path, trash + (($0.path as NSString).lastPathComponent) + " " + UUID().uuidString.prefix(6)) }
-            switch System.runAsAdmin(UninstallPlan.adminScript(daemons: [], moves: moves), reason: L("Grabwell Toolbox wants to move system junk to the Trash.")) {
+            switch System.runAsAdmin(UninstallPlan.adminScript(daemons: [], moves: moves), reason: L("{app} wants to move system junk to the Trash.")) {
             case .success: admin.forEach { done.insert($0.path) }
             case .failure(let e): failed.append(e.cancelled ? L("System items were left (no password given).") : e.message)
             }
@@ -200,7 +200,7 @@ final class CleanerSession: ObservableObject {
     func runTasks() {
         let ids = MaintenanceTask.all.filter { tasks.contains($0.id) && $0.command != nil }.map(\.id)
         guard let script = MaintenanceTask.script(ids, hasPeriodic: FileManager.default.fileExists(atPath: "/usr/sbin/periodic")) else { message = L("Choose a task first."); return }
-        switch System.runAsAdmin(script, reason: L("Grabwell Toolbox wants to run upkeep tasks.")) {
+        switch System.runAsAdmin(script, reason: L("{app} wants to run upkeep tasks.")) {
         case .success: message = Lf(L("Done: %@."), MaintenanceTask.all.filter { ids.contains($0.id) }.map(\.name).joined(separator: ", "))
         case .failure(let e): message = e.cancelled ? L("Nothing was run.") : e.message
         }

@@ -174,7 +174,7 @@ public enum ToolCatalog {
             id: "filetools", group: .files, name: L("File Tools"), symbol: "wand.and.stars",
             summary: L("Rename many files at once, resize and convert pictures, new files from templates."),
             intro: L("Right-click files in Finder to rename them in bulk with a live preview, resize or convert pictures, make a new file from a template, or check a file's checksum."),
-            tips: [L("Right-click files in Finder › Grabwell Toolbox › Rename… to rename them with a live preview. The Finder extension may need switching on once: this page shows its state. System Settings lists it as “Finder menu” under File Provider."),
+            tips: [L("Right-click files in Finder › {app} › Rename… to rename them with a live preview. The Finder extension may need switching on once: this page shows its state. System Settings lists it as “Finder menu” under File Provider."),
                    L("Without the Finder extension, the same commands are in Finder's Services menu (right-click › Services, or Quick Actions)."),
                    L("Drop files on the rename, resize or checksum window, or use Add Files…; Undo Last Rename in the menu bar menu puts a batch back, even after the window is closed."),
                    L("Right-click a folder's background › New File Here makes a file from your templates; you are asked for its name first."),

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-29)
+
+- Every message, administrator prompt and permission note uses the app's own name.
+- Quick Look previews say which settings page to open when their settings can't be read.
+
 ## 0.1.0 (2026-12-29)
 
 The first release: one menu bar app with eleven tools, each switched on and off on its own.
@@ -56,7 +61,7 @@ The first release: one menu bar app with eleven tools, each switched on and off 
 - A window drag that finds no window now says why in the log, instead of always "didn't answer in time" (BUG 42).
 - File Search opened from the menu bar no longer lands behind the app in front: windows ask to come to the front
   again once the menu has closed and the Dock icon has appeared (BUG 40).
-- Grant… for Input Monitoring and Screen Recording now puts Grabwell Toolbox in that list in Privacy & Security, so
+- Grant… for Input Monitoring and Screen Recording now puts the app in that list in Privacy & Security, so
   you only have to switch it on; before, the list didn't show the app (BUG 41).
 - After Grant…, a permission that is still not granted says how to add the app with + when macOS doesn't list it
   (BUG 41, Input Monitoring).

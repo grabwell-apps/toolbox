@@ -594,7 +594,7 @@ public enum ImageProcessor {
     }
 
     static func writePDF(_ images: [CGImage], to url: URL, password: String) throws {
-        var aux: [CFString: Any] = [kCGPDFContextCreator: (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "Grabwell Toolbox"]
+        var aux: [CFString: Any] = [kCGPDFContextCreator: appDisplayName]
         if !password.isEmpty { aux[kCGPDFContextUserPassword] = password; aux[kCGPDFContextOwnerPassword] = password }
         guard let ctx = CGContext(url as CFURL, mediaBox: nil, aux as CFDictionary) else { throw ImageError(L("The PDF couldn't be created.")) }
         for img in images {

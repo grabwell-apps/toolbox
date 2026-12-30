@@ -10,7 +10,7 @@ import ToolboxCore
 /// same decision; while `stubPluginkitOutput` is nil the older per-extension stubs answer instead.
 extension System {
     static var stubPluginkitOutput: String?
-    static var stubRunningAppPath = "/Applications/Grabwell Toolbox.app"
+    static var stubRunningAppPath = "/Applications/PowerToys for Mac.app"
     static var stubFinderDefaultOn = false
     /// Real registry reads (stays 0 in the self-test).
     static var realPluginkitReads = 0

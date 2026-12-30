@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
-source "${APP_ENV:-./app.env}"
+source "${APP_SETTINGS_FILE:-./app.env}"
 BUILD=1
 for a in "$@"; do
   case "$a" in
@@ -58,18 +58,19 @@ $APP_NAME $VERSION: installing
    - Notifications: finished jobs and alerts you set up.
 4. Finder right-click menu and Quick Look previews: open System Settings › General › Login Items & Extensions and
    switch on the $APP_NAME extensions you want (Settings › General in the app shows their state).
-5. Command line (optional): Settings › General › Install Command Line Tool puts ${CLI_NAME} in /usr/local/bin.
+5. Command line (optional): Settings › General › Install Command Line Tool puts ${COMMAND_NAME} in /usr/local/bin.
 6. Updating from an older copy? macOS may keep the old copy's permissions: if a tool stops working, switch its entry
    off and on again under System Settings › Privacy & Security.
 
 Uninstalling: quit the app and move it to the Bin. Settings › General › Remove All My Data first also deletes its
-settings and moves ~/Library/Application Support/$APP_NAME to the Bin.
+settings and moves ~/Library/Application Support/$BUNDLE_ID to the Bin.
 
 Everything stays on this Mac: no analytics, no error reports sent. The app goes online only for features you turn on
 or ask for: VirusTotal look-ups, the public-address lookup, downloading the network maker list, hosts lists from an
 address you type, and update checks.
 Requires macOS 14 or later, built for $(uname -m).
 NOTES
+[ -z "${TRADEMARK_NOTICE:-}" ] || printf '\n%s\n' "$TRADEMARK_NOTICE" >> "$OUT/INSTALL.txt"
 
 # 3. Disk image: the app (copied with ditto so signatures and attributes stay intact), Applications, the notes.
 STAGE=$(mktemp -d "/tmp/${APP_NAME// /-}-dmg.XXXXXX")

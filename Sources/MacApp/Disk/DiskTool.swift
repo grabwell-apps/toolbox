@@ -200,7 +200,7 @@ final class DiskTool: ObservableObject, ToolModule {
         let exe = Bundle.main.executablePath ?? CommandLine.arguments[0]
         func q(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
         let cmd = ([exe, "--scan-as-root"] + doc.roots + ["--out", out.path, "--owner", String(getuid())]).map(q).joined(separator: " ") + " >/dev/null 2>&1 &"
-        switch System.runAsAdmin(cmd, reason: L("Grabwell Toolbox wants to scan the whole disk.")) {
+        switch System.runAsAdmin(cmd, reason: L("{app} wants to scan the whole disk.")) {
         case .failure(let e):
             doc.message = e.cancelled ? L("Not scanned as administrator.") : e.message
         case .success:

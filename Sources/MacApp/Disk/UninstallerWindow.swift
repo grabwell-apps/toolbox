@@ -198,7 +198,7 @@ final class UninstallSession: ObservableObject {
         if !plan.adminItems.isEmpty || !plan.stopDaemons.isEmpty {
             let trash = roots.home + "/.Trash/"
             let moves = plan.adminItems.map { ($0, trash + ($0 as NSString).lastPathComponent + " " + String(UUID().uuidString.prefix(6))) }
-            switch System.runAsAdmin(UninstallPlan.adminScript(daemons: plan.stopDaemons, moves: moves), reason: Lf(L("Grabwell Toolbox wants to remove %@."), item.name)) {
+            switch System.runAsAdmin(UninstallPlan.adminScript(daemons: plan.stopDaemons, moves: moves), reason: Lf(L("{app} wants to remove %@."), item.name)) {
             case .success:
                 plan.adminItems.forEach { done.insert($0) }
                 undo += moves.map { (URL(fileURLWithPath: $0.0), URL(fileURLWithPath: $0.1)) }

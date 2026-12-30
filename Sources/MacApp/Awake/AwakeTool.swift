@@ -338,7 +338,7 @@ final class AwakeTool: ObservableObject, ToolModule {
         System.release(hold)
         hold = nil
         guard want.system else { return }
-        hold = System.holdAwake(system: want.system, display: want.display, reason: L("Keep Awake in Grabwell Toolbox"))
+        hold = System.holdAwake(system: want.system, display: want.display, reason: L("Keep Awake in {app}"))
         if hold == nil {
             // macOS refused: say so instead of silently showing "off".
             report(L("macOS didn't accept the request to keep the Mac awake, so it may sleep as usual."))

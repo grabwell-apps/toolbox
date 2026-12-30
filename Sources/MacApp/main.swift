@@ -2,7 +2,7 @@ import AppKit
 import ToolboxCore
 import UserNotifications
 
-// Grabwell Toolbox: everyday tools for the Mac in one menu bar app.
+// PowerToys for Mac (APP_NAME in app.env): everyday tools for the Mac in one menu bar app.
 //
 //   --selftest            run the off-screen self-test (scratch settings and folders, nothing shown) and quit
 //   --snapshot <dir>      draw every window into PNG files off screen and quit

@@ -42,7 +42,7 @@ extension FinderPlacement {
     public var title: String {
         switch self {
         case .topLevel: return L("In the right-click menu")
-        case .submenu: return Lf(L("In the %@ submenu"), (Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String) ?? "Grabwell Toolbox")
+        case .submenu: return Lf(L("In the %@ submenu"), appDisplayName)
         case .optionKey: return L("Only while ⌥ is held")
         case .hidden: return L("Hidden")
         }

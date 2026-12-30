@@ -1,4 +1,4 @@
-# Grabwell Toolbox
+# PowerToys for Mac
 
 **Eleven everyday Mac tools in one free menu bar app.** Snap windows into zones, bring back whole sets of apps in one
 step, rename and convert files in batches, preview code and Markdown with a press of Space, find any file the moment
@@ -7,6 +7,9 @@ and zoom on screen.
 
 Turn on only the tools you want. Each one has its own settings page, keyboard shortcuts, menu bar items and
 command-line actions, and nothing runs until you switch it on or open its window.
+
+**Looking for PowerToys on your Mac?** PowerToys for Mac brings the same kinds of everyday tools to macOS, built
+from scratch for the Mac.
 
 Free and open source (MIT). macOS 14 Sonoma or later on Apple silicon.
 
@@ -32,17 +35,17 @@ restore of every setting in one file, light and dark themes, and a command line 
 
 ## Install
 
-1. Download `Grabwell-Toolbox-<version>.dmg` from the Releases page, open it and drag **Grabwell Toolbox** to
+1. Download `PowerToys-for-Mac-<version>.dmg` from the Releases page, open it and drag **PowerToys for Mac** to
    Applications.
 2. The app is free and isn't signed with a paid Apple Developer ID, so the first time macOS says it can't check it.
    Open it once, then go to **System Settings › Privacy & Security** and click **Open Anyway**. Or, in Terminal:
 
    ```sh
-   xattr -dr com.apple.quarantine "/Applications/Grabwell Toolbox.app"
+   xattr -dr com.apple.quarantine "/Applications/PowerToys for Mac.app"
    ```
 
 3. The welcome window walks you through choosing tools, opening at login and the permissions those tools need.
-4. For the Finder right-click menu and the Quick Look previews, switch on the Grabwell Toolbox extensions in
+4. For the Finder right-click menu and the Quick Look previews, switch on the PowerToys for Mac extensions in
    **System Settings › General › Login Items & Extensions**. Settings › General in the app shows their state.
 
 `INSTALL.txt` in the disk image has the same steps, plus notes for standard (non-admin) accounts. `SHA256SUMS.txt`
@@ -87,3 +90,5 @@ The app only goes online for features you turn on or ask for:
 
 MIT, © 2026 Grabwell Utilities. See [LICENSE](LICENSE). The changes in each version are in
 [CHANGELOG.md](CHANGELOG.md).
+
+PowerToys for Mac is an independent project by Grabwell Utilities and is not affiliated with Microsoft; PowerToys is a trademark of Microsoft Corporation, used here only to say what kind of tools this app offers.

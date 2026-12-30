@@ -418,7 +418,7 @@ enum PermissionStatus: Equatable {
 /// only used by the bare development binary, which has no Info.plist.
 enum AppInfo {
     static func value(_ key: String) -> String? { Bundle.main.object(forInfoDictionaryKey: key) as? String }
-    static var name: String { value("CFBundleDisplayName") ?? "Grabwell Toolbox" }
+    static var name: String { appDisplayName }
     static var version: String { value("CFBundleShortVersionString") ?? "0.0.0-dev" }
     static var bundleID: String { Bundle.main.bundleIdentifier ?? "app.grabwell.toolbox" }
     static var executable: String { value("CFBundleExecutable") ?? "GrabwellToolbox" }

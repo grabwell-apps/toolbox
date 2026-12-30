@@ -59,8 +59,8 @@ extension SelfTest {
     static func extensionStateChecks(_ model: AppModel, _ c: AppController, _ tools: Tools.Registered) {
         let files = tools.filetools, previews = tools.previews
         let reads = System.realPluginkitReads
-        let installed = "/Users/Shared/GrabwellToolboxTest/Grabwell Toolbox.app"
-        let devBuild = "/Users/someone/Projects/GrabwellToolbox/build/app.noindex/Grabwell Toolbox.app"
+        let installed = "/Users/Shared/GrabwellToolboxTest/PowerToys for Mac.app"
+        let devBuild = "/Users/someone/Projects/GrabwellToolbox/build/app.noindex/PowerToys for Mac.app"
         let id = AppInfo.bundleID
         let suffixes = PreviewFamily.allCases.map { $0.extensionSuffix } + ["thumbnails"]
         func listing(_ app: String, tag: String = " ", finderTag: String = " ") -> String {
@@ -118,7 +118,7 @@ extension SelfTest {
 
         System.stubPluginkitOutput = nil
         System.stubFinderDefaultOn = false
-        System.stubRunningAppPath = "/Applications/Grabwell Toolbox.app"
+        System.stubRunningAppPath = "/Applications/PowerToys for Mac.app"
         files.refreshExtensionStatus(); previews.refreshStatus()
     }
 

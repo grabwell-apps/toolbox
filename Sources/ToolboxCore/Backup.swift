@@ -104,7 +104,7 @@ public struct BackupDocument: Codable, Equatable, Sendable {
 
 /// Backup file names and which old ones to delete.
 public enum BackupFiles {
-    /// "Grabwell Toolbox backup 2026-12-24 104205.toolboxbackup"
+    /// "PowerToys for Mac backup 2026-12-24 104205.toolboxbackup"
     public static func name(appName: String, date: Date, ext: String) -> String {
         "\(appName) \(L("backup")) \(stamp.string(from: date)).\(ext)"
     }

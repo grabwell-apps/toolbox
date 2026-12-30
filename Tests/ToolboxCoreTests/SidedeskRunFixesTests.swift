@@ -47,7 +47,7 @@ final class SidedeskRunFixesTests: XCTestCase {
         XCTAssertTrue(FullDiskAccessProbe.isOtherAppsData(h + "/Library/Containers"))
         XCTAssertTrue(FullDiskAccessProbe.isOtherAppsData(h + "/Library/Containers/com.apple.stocks/Data"))
         XCTAssertTrue(FullDiskAccessProbe.isOtherAppsData(h + "/Library/Group Containers/group.x"))
-        XCTAssertFalse(FullDiskAccessProbe.isOtherAppsData(h + "/Library/Application Support/Grabwell Toolbox"))
+        XCTAssertFalse(FullDiskAccessProbe.isOtherAppsData(h + "/Library/Application Support/PowerToys for Mac"))
         XCTAssertFalse(FullDiskAccessProbe.isOtherAppsData(h + "/Documents/Containers"))
         for p in FullDiskAccessProbe.paths(home: h) {
             XCTAssertFalse(FullDiskAccessProbe.isOtherAppsData(p), p)

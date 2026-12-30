@@ -1,7 +1,17 @@
 import Foundation
 
 /// Every user-facing string goes through here so it can be translated later (Localizable.strings in the app bundle).
-public func L(_ s: String) -> String { NSLocalizedString(s, bundle: .main, comment: "") }
+/// "{app}" in a string stands for the app's name (APP_NAME in app.env), so no message spells the name out.
+public func L(_ s: String) -> String {
+    let t = NSLocalizedString(s, bundle: .main, comment: "")
+    return t.contains("{app}") ? t.replacingOccurrences(of: "{app}", with: appDisplayName) : t
+}
+
+/// The app's name as people see it: from the app's (or, in an extension, the containing app's) Info.plist.
+public var appDisplayName: String {
+    let info = Bundle.main.infoDictionary ?? [:]
+    return info["ToolboxAppName"] as? String ?? info["CFBundleDisplayName"] as? String ?? "PowerToys for Mac"
+}
 
 /// Something wrong with saved settings, found while reading them.
 public struct SettingsProblem: Equatable, Sendable {

@@ -272,7 +272,7 @@ public enum Protection: Equatable, Sendable {
         switch self {
         case .system: return L("Can't remove system apps")
         case .userProtected, .running: return L("Can't remove protected apps")
-        case .ourselves: return L("This is Grabwell Toolbox itself")
+        case .ourselves: return L("This is {app} itself")
         }
     }
     public var text: String {

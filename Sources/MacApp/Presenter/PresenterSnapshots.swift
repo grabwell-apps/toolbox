@@ -35,7 +35,7 @@ extension Snapshot {
         }
         keys("presenter-keys-bubbles", .bubbles, [.init(text: "⌘C", alpha: 1, note: false), .init(text: "hello world", alpha: 1, note: false),
                                                   .init(text: "⇧⌘Z", alpha: 0.5, note: false)])
-        keys("presenter-keys-note", .bubbles, [.init(text: L("Keystrokes need Input Monitoring: see Presenter Tools in Grabwell Toolbox Settings"), alpha: 1, note: true),
+        keys("presenter-keys-note", .bubbles, [.init(text: L("Keystrokes need Input Monitoring: see Presenter Tools in {app} Settings"), alpha: 1, note: true),
                                                .init(text: L("Password field: keys hidden"), alpha: 1, note: true)])
         keys("presenter-keys-line", .singleLine, [.init(text: "git commit ⌘S ⌥⌘← ↩", alpha: 1, note: false)])
         keys("presenter-keys-held", .heldKeys, [.init(text: "⇧⌘Z", alpha: 1, note: false)])

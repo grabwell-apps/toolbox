@@ -1,9 +1,9 @@
 #!/bin/zsh
-# Builds Grabwell Toolbox and wraps it in a .app in ./build. Its name, identifiers and version come from app.env.
+# Builds the app (APP_NAME in app.env) and wraps it in a .app in ./build. Its name, identifiers and version come from app.env.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 CONFIG=${1:-release}
-source "${APP_ENV_FILE:-./app.env}"
+source "${APP_SETTINGS_FILE:-./app.env}"
 
 # At most BUILD_JOBS compilers at once (default 2), at low priority, so the build doesn't take over the Mac.
 JOBS="${BUILD_JOBS:-2}"
@@ -258,12 +258,12 @@ $IMPORTED_TYPES
       <key>NSSendFileTypes</key><array><string>public.item</string></array><key>NSRequiredContext</key><dict/></dict>
   </array>
   <key>ToolboxURLScheme</key><string>$(xml "$URL_SCHEME")</string>
-  <key>ToolboxCLIName</key><string>$(xml "$CLI_NAME")</string>
+  <key>ToolboxCLIName</key><string>$(xml "$COMMAND_NAME")</string>
   <key>ToolboxBackupExtension</key><string>$(xml "$BACKUP_EXTENSION")</string>
   <key>ToolboxAppName</key><string>$(xml "$APP_NAME")</string>
   <key>AppHomePage</key><string>$(xml "${HOME_URL:-}")</string>
-  <key>AppRepository</key><string>$(xml "${REPO_URL:-}")</string>
-  <key>UpdateFeedURL</key><string>$(xml "${UPDATE_URL:-}")</string>
+  <key>AppRepository</key><string>$(xml "${SOURCE_URL:-}")</string>
+  <key>UpdateFeedURL</key><string>$(xml "${UPDATE_FEED_URL:-}")</string>
 </dict>
 </plist>
 PLIST

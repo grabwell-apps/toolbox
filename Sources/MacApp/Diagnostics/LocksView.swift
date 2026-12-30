@@ -79,7 +79,7 @@ final class LockSession: ObservableObject {
         var r = System.sendSignal(h.pid, SIGTERM)
         if r == EPERM && h.uid != me {
             // Another user's process: only with the administrator password.
-            switch System.runAsAdmin("/bin/kill -TERM \(h.pid)", reason: Lf(L("Grabwell Toolbox wants to end %@."), h.name)) {
+            switch System.runAsAdmin("/bin/kill -TERM \(h.pid)", reason: Lf(L("{app} wants to end %@."), h.name)) {
             case .success: r = 0
             case .failure(let e): message = e.cancelled ? "" : Lf(L("%@ couldn't be ended: %@"), h.name, e.message); return
             }
@@ -101,7 +101,7 @@ final class LockSession: ObservableObject {
             var dir: ObjCBool = false
             return FileManager.default.fileExists(atPath: p, isDirectory: &dir) && dir.boolValue ? "+D \(q(p))" : q(p)
         }.joined(separator: " ")
-        switch System.runAsAdmin("/usr/sbin/lsof -w -F pcuLn \(args) ; true", reason: L("Grabwell Toolbox wants to see which processes of every user hold these files.")) {
+        switch System.runAsAdmin("/usr/sbin/lsof -w -F pcuLn \(args) ; true", reason: L("{app} wants to see which processes of every user hold these files.")) {
         case .success(let out):
             let mine = holders
             var merged = FileLocks.holders(LsofParse.holdings(out), selection: paths)

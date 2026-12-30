@@ -603,7 +603,7 @@ extension System {
         if selfTest { record("launchctl \(args.joined(separator: " "))"); return (true, "") }
         if admin {
             let cmd = (["/bin/launchctl"] + args).map { "'" + $0.replacingOccurrences(of: "'", with: "'\\''") + "'" }.joined(separator: " ")
-            switch runAsAdmin(cmd, reason: L("Grabwell Toolbox wants to change a system launch item.")) { case .success(let o): return (true, o); case .failure(let e): return (false, e.message) }
+            switch runAsAdmin(cmd, reason: L("{app} wants to change a system launch item.")) { case .success(let o): return (true, o); case .failure(let e): return (false, e.message) }
         }
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/launchctl")
@@ -624,7 +624,7 @@ extension System {
             try data.write(to: tmp)
             defer { try? FileManager.default.removeItem(at: tmp) }
             func q(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
-            if case .failure(let e) = runAsAdmin("/bin/cp \(q(tmp.path)) \(q(url.path)) && /usr/sbin/chown root:wheel \(q(url.path)) && /bin/chmod 644 \(q(url.path))", reason: L("Grabwell Toolbox wants to save a system task.")) {
+            if case .failure(let e) = runAsAdmin("/bin/cp \(q(tmp.path)) \(q(url.path)) && /usr/sbin/chown root:wheel \(q(url.path)) && /bin/chmod 644 \(q(url.path))", reason: L("{app} wants to save a system task.")) {
                 throw ToolError(message: e.message)
             }
             return

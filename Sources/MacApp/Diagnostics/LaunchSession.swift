@@ -51,7 +51,7 @@ final class StartupSession: ObservableObject {
     func opened() {
         if !settings.changeWatcherAsked {
             let a = System.ask("diag.watcher-optin", title: L("Tell you when launch items change?"),
-                               text: L("While Grabwell Toolbox runs, it can notice launch agents and daemons being added, changed or removed, and notify you. You can change this in the settings."),
+                               text: L("While {app} runs, it can notice launch agents and daemons being added, changed or removed, and notify you. You can change this in the settings."),
                                buttons: [L("Notify Me"), L("Not Now")], style: .informational)
             update { $0.changeWatcherAsked = true; $0.changeWatcher = a == 0 }
         }
@@ -89,7 +89,7 @@ final class StartupSession: ObservableObject {
         let st = settings
         var background: [LaunchItem] = []
         if includeBackground {
-            switch System.runAsAdmin("/usr/bin/sfltool dumpbtm", reason: L("Grabwell Toolbox wants to read the list of login and background items.")) {
+            switch System.runAsAdmin("/usr/bin/sfltool dumpbtm", reason: L("{app} wants to read the list of login and background items.")) {
             case .success(let out): background = LaunchParse.backgroundItems(out); lastScanWasAdmin = true
             case .failure(let e): if !e.cancelled { message = e.message }
             }
@@ -186,7 +186,7 @@ final class StartupSession: ObservableObject {
         if i.path.hasPrefix("/Library/") && !System.selfTest {
             func q(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
             let trash = (NSHomeDirectory() as NSString).appendingPathComponent(".Trash/" + url.lastPathComponent)
-            if case .failure(let e) = System.runAsAdmin("/bin/mv \(q(i.path)) \(q(trash)) && /usr/sbin/chown \(getuid()) \(q(trash))", reason: L("Grabwell Toolbox wants to move a system launch item to the Trash.")) {
+            if case .failure(let e) = System.runAsAdmin("/bin/mv \(q(i.path)) \(q(trash)) && /usr/sbin/chown \(getuid()) \(q(trash))", reason: L("{app} wants to move a system launch item to the Trash.")) {
                 message = e.cancelled ? "" : e.message; return
             }
             undo = (url, URL(fileURLWithPath: trash))
@@ -260,7 +260,7 @@ final class StartupSession: ObservableObject {
         let tmp = (System.selfTest ? (System.scratchRoot ?? FileManager.default.temporaryDirectory) : FileManager.default.temporaryDirectory)
             .appendingPathComponent("toolbox-launch-users-\(UUID().uuidString.prefix(8))")
         let cmd = OfflineSystem.copyCommand(into: tmp.path, me: NSUserName(), uid: getuid())
-        switch System.runAsAdmin(cmd, reason: L("Grabwell Toolbox wants to read other users' launch agents (read only).")) {
+        switch System.runAsAdmin(cmd, reason: L("{app} wants to read other users' launch agents (read only).")) {
         case .failure(let e): if !e.cancelled { message = e.message }; return
         case .success: break
         }

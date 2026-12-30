@@ -203,7 +203,7 @@ final class DiagExtras: ObservableObject {
 
     func renewLease() {
         guard let i = System.interfaces().first(where: { $0.isUp && ($0.name.hasPrefix("en")) }) else { meterMessage = L("No Ethernet or Wi-Fi connection to renew."); return }
-        switch System.runAsAdmin("/usr/sbin/ipconfig set \(i.name) DHCP", reason: L("Grabwell Toolbox wants to renew this Mac's network address.")) {
+        switch System.runAsAdmin("/usr/sbin/ipconfig set \(i.name) DHCP", reason: L("{app} wants to renew this Mac's network address.")) {
         case .success: meterMessage = Lf(L("Asked %@ for a new address."), i.name); loadMeter()
         case .failure(let e): if !e.cancelled { meterMessage = e.message }
         }
@@ -231,7 +231,7 @@ final class DiagExtras: ObservableObject {
 
     func applySchedule(_ s: PowerSchedule) {
         let cmd = "/usr/bin/pmset " + s.arguments.joined(separator: " ")
-        switch System.runAsAdmin(cmd, reason: L("Grabwell Toolbox wants to change when this Mac starts up or sleeps.")) {
+        switch System.runAsAdmin(cmd, reason: L("{app} wants to change when this Mac starts up or sleeps.")) {
         case .success: schedule = s; scheduleMessage = s.start == nil && s.stop == nil ? L("The schedule is cleared.") : L("The schedule is saved.")
         case .failure(let e): if !e.cancelled { scheduleMessage = e.message }
         }

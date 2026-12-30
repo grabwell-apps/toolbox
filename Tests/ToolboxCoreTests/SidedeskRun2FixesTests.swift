@@ -52,7 +52,7 @@ final class SidedeskRun2FixesTests: XCTestCase {
         for p in ["/private/var/protected", "/Library/Trial", "/System/Library/AssetsV2/com_apple_MobileAsset_UAF_FM_Visual"] {
             XCTAssertTrue(PrivateData.isPrivateFolder(p), p)
         }
-        for rel in ["Library", "Library/Application Support", "Library/Caches", "Documents", "Pictures", "Library/Application Support/Grabwell Toolbox"] {
+        for rel in ["Library", "Library/Application Support", "Library/Caches", "Documents", "Pictures", "Library/Application Support/PowerToys for Mac"] {
             XCTAssertFalse(PrivateData.isPrivateFolder(h + "/" + rel, home: "/Users/me"), rel)
         }
         XCTAssertTrue(PrivateData.isPrivate(h + "/Library/Weather/x/y.db", home: "/Users/me"))

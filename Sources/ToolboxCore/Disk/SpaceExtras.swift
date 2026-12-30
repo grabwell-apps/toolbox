@@ -173,7 +173,7 @@ public enum SpaceReport {
         let data = NSMutableData()
         var box = CGRect(origin: .zero, size: paper.size)
         guard let consumer = CGDataConsumer(data: data as CFMutableData),
-              let ctx = CGContext(consumer: consumer, mediaBox: &box, [kCGPDFContextTitle as String: title, kCGPDFContextCreator as String: "Grabwell Toolbox"] as CFDictionary) else { return Data() }
+              let ctx = CGContext(consumer: consumer, mediaBox: &box, [kCGPDFContextTitle as String: title, kCGPDFContextCreator as String: appDisplayName] as CFDictionary) else { return Data() }
         let w = paper.size.width, h = paper.size.height
         let colSize = w - margin - 150, colShare = w - margin - 80, colFiles = w - margin
         var page = 0

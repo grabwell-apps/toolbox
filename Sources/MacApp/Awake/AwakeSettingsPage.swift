@@ -162,7 +162,7 @@ struct AwakeSettingsPage: View {
     var iconCard: some View {
         Card(L("Menu bar"), symbol: "menubar.rectangle") {
             Toggle(L("Show Keep Awake's own icon in the menu bar"), isOn: bind(\.ownIcon))
-            Text(L("Click it to keep awake with the default duration or to allow sleep; right-click (or ⌃-click) for the menu. Without it, Keep Awake is in the Grabwell Toolbox menu."))
+            Text(L("Click it to keep awake with the default duration or to allow sleep; right-click (or ⌃-click) for the menu. Without it, Keep Awake is in the {app} menu."))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Picker(L("Icon"), selection: bind(\.iconStyle)) {
                 ForEach(AwakeIconStyle.allCases, id: \.self) { s in Label(s.title, systemImage: s.symbols.on).tag(s) }

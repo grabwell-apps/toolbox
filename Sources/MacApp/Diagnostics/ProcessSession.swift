@@ -249,7 +249,7 @@ final class ProcSession: ObservableObject {
     func end(_ pids: [Int32], force: Bool = false, ask: Bool = true) {
         let list = pids.compactMap(entry)
         guard !list.isEmpty else { return }
-        if list.contains(where: { $0.pid == getpid() }) { message = L("This is Grabwell Toolbox itself; quit it from its menu."); return }
+        if list.contains(where: { $0.pid == getpid() }) { message = L("This is {app} itself; quit it from its menu."); return }
         if list.contains(where: { $0.pid <= 1 }) { message = L("The kernel and launchd can't be ended."); return }
         if ask && (settings.confirmQuit || force) {
             let names = list.prefix(3).map(\.name).joined(separator: ", ") + (list.count > 3 ? " +\(list.count - 3)" : "")
@@ -321,7 +321,7 @@ final class ProcSession: ObservableObject {
         if ProcPriority.needsAdmin(from: e.nice, to: p.nice) || e.uid != getuid() {
             let a = System.ask("diag.priority-admin", title: Lf(L("Set %@ to %@?"), e.name, p.title), text: L("Raising a priority needs your administrator password."), buttons: [L("Continue"), L("Cancel")], style: .informational)
             guard a == 0 else { return }
-            if case .failure(let err) = System.runAsAdmin("/usr/bin/renice \(p.nice) -p \(pid)", reason: L("Grabwell Toolbox wants to change a process's priority.")) { message = err.cancelled ? "" : err.message }
+            if case .failure(let err) = System.runAsAdmin("/usr/bin/renice \(p.nice) -p \(pid)", reason: L("{app} wants to change a process's priority.")) { message = err.cancelled ? "" : err.message }
         } else {
             let r = System.setNice(pid, p.nice)
             message = r == 0 ? "" : ProcSession.reason(r)
@@ -372,7 +372,7 @@ final class ProcSession: ObservableObject {
     func adminSnapshot() {
         let a = System.ask("diag.admin-snapshot", title: L("Read every process's figures?"), text: L("macOS asks for your password once. Memory and CPU time of other users' and system processes are filled in from that one reading."), buttons: [L("Continue"), L("Cancel")], style: .informational)
         guard a == 0 else { return }
-        switch System.runAsAdmin("/bin/ps -axo pid=,rss=,time=", reason: L("Grabwell Toolbox wants to read every process's figures.")) {
+        switch System.runAsAdmin("/bin/ps -axo pid=,rss=,time=", reason: L("{app} wants to read every process's figures.")) {
         case .success(let out):
             adminFigures = PsParse.snapshot(out)
             message = Lf(L("Figures of %d processes read as administrator (one snapshot)."), adminFigures.count)

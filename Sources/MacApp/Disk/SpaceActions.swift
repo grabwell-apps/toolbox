@@ -180,7 +180,7 @@ extension DiskTool {
                            buttons: [L("Reset"), L("Cancel")])
         guard a == 0 else { return }
         if System.resetPrivacy(bundleID: AppInfo.bundleID) {
-            if System.ask("disk.privacy-restart", title: L("Permissions reset"), text: L("Restart Grabwell Toolbox now so the change takes effect?"),
+            if System.ask("disk.privacy-restart", title: L("Permissions reset"), text: L("Restart {app} now so the change takes effect?"),
                           buttons: [L("Restart"), L("Later")], style: .informational) == 0 { System.relaunch() }
         } else {
             System.copy(PrivacyReset.terminalLine(bundleID: AppInfo.bundleID))
